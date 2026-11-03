@@ -201,4 +201,10 @@ test('mac update check offers the newest published release, ignoring drafts', as
   electron.app.getVersion = () => '0.1.0-alpha.6';
   await u.check();
   assert.strictEqual(u.state.status, 'none');
+  // A stable install skips pre-releases.
+  releases.unshift({ tag_name: 'v1.1.0-beta.1', draft: false, prerelease: true, html_url: 'https://github.com/RathnamS089/NOTHING/releases/tag/v1.1.0-beta.1' });
+  releases.push({ tag_name: 'v1.0.1', draft: false, prerelease: false, html_url: 'https://github.com/RathnamS089/NOTHING/releases/tag/v1.0.1' });
+  electron.app.getVersion = () => '1.0.0';
+  await u.check();
+  assert.strictEqual(u.state.version, '1.0.1');
 });

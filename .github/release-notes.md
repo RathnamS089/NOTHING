@@ -1,4 +1,6 @@
-**Early alpha for testers.** It works on the developer's CMF Buds 2a on macOS. Windows and Linux builds are untested on real hardware. Please report what works and what doesn't in an issue.
+**First stable release.** Every control has been tested on a real CMF Buds 2a on macOS: noise control, EQ, Ultra Bass, low lag and battery. Linux and Windows builds install and start, but haven't been tried with real buds yet.
+
+**Tried it? Tell us which buds you have, and anything that went wrong:** [feedback form](https://docs.google.com/forms/d/e/1FAIpQLSdANuGFszo5RGUPAfIJfga8WR5NlrOwSQOzcbg5MDSYp5YWaQ/viewform). It asks only for your buds model and any issues: no name, email, phone number or location.
 
 ## Downloads
 
@@ -35,7 +37,7 @@
 | | macOS | Linux | Windows |
 |---|---|---|---|
 | Detect Nothing/CMF buds, island pop-up | ✅ | ⚠️ untested | ⚠️ untested |
-| Battery, ANC, EQ, bass, find my buds | ✅ | ⚠️ untested | ❌ not yet |
+| Battery, ANC, EQ, Ultra Bass, low lag (tested on CMF Buds 2a) | ✅ | ⚠️ untested | ❌ not yet |
 | Quick-switch between Nothing devices | ✅ | ⚠️ untested | ❌ not yet |
 | Song glyphs | ✅ | ⚠️ untested | ⚠️ untested |
 | Album cover dots | ✅ | ⚠️ untested | ❌ not yet |
@@ -45,6 +47,7 @@
 - Songs playing in Firefox on macOS aren't detected. Safari, Chrome, Arc, Brave, Edge, the Spotify app and the Music app are.
 - On some Linux desktops without a compositor, the island may draw a black box instead of a transparent pill.
 - Only CMF Buds 2a has been tested. Other Nothing and CMF models may show wrong or missing settings.
+- If Nothing X on your phone is connected to the buds, the computer can't change their settings. Turn the phone's Bluetooth off first.
 
 ## Privacy
 
@@ -52,4 +55,4 @@ Nothing Island has no accounts, analytics or telemetry. It only goes online to f
 
 ## Updates
 
-From this version on, the app checks GitHub for new releases (switch it off in Settings → Island & app). Windows and Linux install updates themselves when you quit; on Mac you get a **Download** link to the new .dmg.
+The app checks GitHub for new releases (switch it off in Settings → Island & app). Windows and Linux install updates themselves when you quit; on Mac you get a **Download** link to the new .dmg.

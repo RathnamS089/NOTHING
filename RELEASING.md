@@ -6,20 +6,20 @@ Builds run on GitHub Actions ([.github/workflows/release.yml](.github/workflows/
 
 Every pull request runs the tests and builds all three platforms, and so does **Actions → Build & release → Run workflow**. Pushing a branch without a PR doesn't build, which saves Actions minutes (macOS minutes count 10× on private repos). Download the installers from the run page under **Artifacts**. They're kept for 14 days and are not public.
 
-## A tester release
+## A release
 
-1. Pick a version. While it's early, use pre-release tags such as `v0.1.0-alpha.1`, `v0.1.0-alpha.2`, …
+1. Pick a version: `v1.0.1`, `v1.1.0`, … for stable releases, or `v1.1.0-beta.1` for a test build. A tag with a `-` becomes a pre-release.
 2. Tag the commit you want and push the tag:
    ```bash
-   git tag v0.1.0-alpha.1
-   git push origin v0.1.0-alpha.1
+   git tag v1.0.1
+   git push origin v1.0.1
    ```
 3. Wait for the **Build & release** run to finish (about 10 minutes).
-4. Open **Releases** on GitHub. A **draft pre-release** is waiting with the installers and `SHA256SUMS.txt`. Edit the notes if needed, then press **Publish**.
+4. Open **Releases** on GitHub. A **draft** is waiting with the installers and `SHA256SUMS.txt`. Edit the notes if needed, then press **Publish**.
 
 Nothing becomes visible to anyone until you publish it. To scrap a release, delete the draft and the tag:
 ```bash
-git push --delete origin v0.1.0-alpha.1
+git push --delete origin v1.0.1
 ```
 
 The version shown in the app comes from the tag. `package.json` doesn't need editing.
@@ -63,6 +63,6 @@ A code-signing certificate (or Azure Trusted Signing), added as `WIN_CSC_LINK` /
 
 ## Updates reach users only when the release is published
 
-Each tag build uploads `latest.yml` (Windows), `latest-linux.yml` (Linux) and the `.blockmap` files next to the installers. Installed apps read those from the **newest published release**, so a draft does nothing until you click **Publish release**. Keep every release marked as pre-release while the app is in alpha: the updater accepts pre-releases.
+Each tag build uploads `latest.yml` (Windows), `latest-linux.yml` (Linux) and the `.blockmap` files next to the installers. Installed apps read those from the **newest published release**, so a draft does nothing until you click **Publish release**. Stable installs (like 1.0.0) only update to stable releases; pre-release installs update to either.
 
 Don't delete or rename those `.yml` files on a release, or Windows and Linux installs stop updating. macOS checks the GitHub releases list instead and links to the new release page.

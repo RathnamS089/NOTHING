@@ -1,6 +1,6 @@
 {
   "name": "nothing-island",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Dynamic Island widget + Nothing X-style companion for Nothing and CMF earbuds on macOS, Windows and Linux",
   "main": "src/main/main.js",
   "scripts": {

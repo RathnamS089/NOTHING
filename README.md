@@ -4,6 +4,8 @@ An AirPods-style experience for Nothing and CMF earbuds on macOS, Windows and Li
 
 **Download:** [Releases](https://github.com/RathnamS089/NOTHING/releases). The release notes cover which file to pick and first-launch steps.
 
+**Tried it?** Tell us which buds you have and anything that went wrong in the [feedback form](https://docs.google.com/forms/d/e/1FAIpQLSdANuGFszo5RGUPAfIJfga8WR5NlrOwSQOzcbg5MDSYp5YWaQ/viewform). It asks only for your buds model and any issues: no name, email, phone number or location.
+
 ## Run from source
 
 ```bash
@@ -29,7 +31,7 @@ Controls are sent to the buds over Nothing's RFCOMM channel through a small nati
 
 ## Compatibility
 
-Which buds have been tried on which system. Have a pair that's untested here? A [compatibility report](https://github.com/RathnamS089/NOTHING/issues/new?template=compatibility.yml) fills in a gap, even when it says "doesn't work".
+Which buds have been tried on which system. Have a pair that's untested here? The [feedback form](https://docs.google.com/forms/d/e/1FAIpQLSdANuGFszo5RGUPAfIJfga8WR5NlrOwSQOzcbg5MDSYp5YWaQ/viewform) takes a minute and needs no account. For more detail, a [compatibility report](https://github.com/RathnamS089/NOTHING/issues/new?template=compatibility.yml) fills in a gap, even when it says "doesn't work".
 
 | Model | macOS | Linux | Windows |
 |---|---|---|---|

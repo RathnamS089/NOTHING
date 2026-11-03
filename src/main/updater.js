@@ -86,7 +86,9 @@ class Updater extends EventEmitter {
   async checkRelease() {
     const res = await net.fetch(RELEASES_API, { headers: { Accept: 'application/vnd.github+json' } });
     if (!res.ok) throw new Error(`GitHub answered ${res.status}`);
-    const releases = (await res.json()).filter((r) => !r.draft && r.tag_name);
+    const testing = app.getVersion().includes('-');
+    // Stable installs only move to stable releases; test builds take either.
+    const releases = (await res.json()).filter((r) => !r.draft && r.tag_name && (testing || !r.prerelease));
     const newest = releases.sort((a, b) => compareVersions(b.tag_name, a.tag_name))[0];
     if (newest && compareVersions(newest.tag_name, app.getVersion()) > 0 && RELEASE_PAGE.test(newest.html_url)) {
       this.set({ status: 'available', version: newest.tag_name.replace(/^v/, ''), url: newest.html_url });
@@ -99,7 +101,7 @@ class Updater extends EventEmitter {
   updater() {
     if (this.auto) return this.auto;
     const { autoUpdater } = require('electron-updater');
-    autoUpdater.allowPrerelease = true; // every release is a pre-release for now
+    autoUpdater.allowPrerelease = app.getVersion().includes('-'); // stable installs stay on stable
     autoUpdater.autoDownload = true;
     autoUpdater.autoInstallOnAppQuit = true;
     autoUpdater.logger = null;
