@@ -44,6 +44,25 @@ Which buds have been tried on which system. Have a pair that's untested here? A 
 
 ✅ works (island, battery, ANC and EQ) · 🟡 partly works · ❌ doesn't work · ❔ not tested yet. On Windows only the island and battery are expected for now.
 
+### Test results: CMF Buds 2a
+
+Tested 3 Nov 2026 on macOS 27.2 (Apple Silicon), buds firmware 1.0.1.60, with the phone's Bluetooth off. Each setting was written to the buds through the app's controller, then read back from the buds to confirm it took effect. The buds' original settings were restored afterwards.
+
+| Action | macOS | Linux |
+|---|---|---|
+| Connect, open control channel (about 1.2 s) | ✅ | ❔ |
+| Battery per bud, firmware version | ✅ | ❔ |
+| ANC high, mid, low | ✅ | ❔ |
+| Transparency, noise control off | ✅ | ❔ |
+| EQ presets: balanced, rock, electronic, pop, vocals, classical | ✅ | ❔ |
+| Custom EQ (bass, mid, treble) | ✅ | ❔ |
+| Ultra Bass on/off and level | ✅ | ❔ |
+| Low lag on/off | ✅ | ❔ |
+| Pinching the buds updates the app | ✅ (checked by hand) | ❔ |
+| Find my buds (ring) | ❔ not run | ❔ |
+
+The Linux build installs and starts on Ubuntu in CI, but it hasn't been tried with real buds yet: that needs a Linux machine with Bluetooth next to them. If Nothing X on your phone is connected to the buds, the computer can't open the control channel; turn the phone's Bluetooth off first.
+
 ## Updates
 
 Installed builds check this repo's GitHub Releases a few seconds after launch and every 6 hours. You can switch this off in **Settings → Island & app**.
